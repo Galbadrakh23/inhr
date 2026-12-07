@@ -1,8 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // /brand.html нь нүүр хуудастай ижил агуулгатай тул хайлтын системд нэг л хаягийг үндсэн гэж заана.
+  alternates: { canonical: '/' },
   title: 'Сургалтууд | Хүний Нөөцийн Судалгааны Үндэсний Хүрээлэн',
   description:
     'Хүний нөөцийн мэргэжилтнүүд болон байгууллагуудад зориулсан HR Master Class, HR College, Global HR, байгууллагын сургалтууд.',
